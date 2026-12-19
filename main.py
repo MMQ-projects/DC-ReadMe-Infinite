@@ -1,6 +1,6 @@
 import random
 import time_manager
-print(time_manager.update_status)
+
 def progress_reader():
     with open("progress.txt", "r") as file:
         percent_value = int(file.read())
@@ -9,6 +9,15 @@ def progress_reader():
 def progress_writer(percent_value):
     with open("progress.txt", "w") as file:
         file.write(str(percent_value))
+
+def status_reader():
+    with open("status.txt", "r") as file:
+        status = file.read().strip()
+    return status
+
+def status_writer(status):
+    with open("status.txt", "w") as file:
+        file.write(status)
 
 percent_value = progress_reader()
 print("Uploading README.txt about user...\n")
